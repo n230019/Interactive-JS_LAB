@@ -222,11 +222,12 @@ document.getElementById("promptBtn").addEventListener("click", function() {
 
 // Food items
 const foodItems = [
-    { id: 1, name: "Veg Fried Rice", price: 80 },
-    { id: 2, name: "Chicken Biryani", price: 150 },
-    { id: 3, name: "Masala Dosa", price: 60 },
-    { id: 4, name: "Sandwich", price: 50 },
-    { id: 5, name: "Fresh Juice", price: 40 }
+    { id: 1, name: "Veg Fried Rice", price: 60 },
+    { id: 2, name: "Chicken Biryani", price: 120 },
+    { id: 3, name: "Masala Dosa", price: 40 },
+    { id: 4, name: "Sandwich", price: 60 },
+    { id: 5, name: "Fresh Juice", price: 30 },
+    { id: 6, name: "Bingo/Lays", price: 20 }
 ];
 
 // Shopping cart
