@@ -8,10 +8,95 @@
     <body>
         <header>
             <h2>Campus Canteen</h2>
+            <p>Hello,Foodies.</p>
             <nav>
                 <a href="#home">Home</a>
-                <a href="#"
+                <a href="#variables">Variables & Scope</a>
+                <a href="#function">Functions</a>
+                <a href="#events">Events</a>
+                <a href="#triggers">Event Triggers</a>
+                <a href="#popups">Popup Boxes</a>
+                <a href="#menu">Food Menu</a>
             </nav>
         </header>
+        <section id="home">
+            <h2>Home</h2>
+            <p>Order your favorite food from our campus canteen</p>
+        </section>
+        <section id="variables">
+            <h2>Javascript variables and scopes</h2>
+            <button class="btn">Explore variable scope.</button>
+        </section>
+        <section id="function">
+            <h2>Javascript Function</h2>
+            <button class="declarebtn">Function Declaration</button>
+            <button id="expressionBtn">Function Expression</button>
+            <button id="arrowBtn">Arrow Function</button>
+            <button id="anonymousBtn">Anonymous Function</button>
+            <button id="iifeBtn">IIFE</button>
+
+            <p id="functionOutput">Result appears here.</p>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events">
+            <h2>JavaScript Events</h2>
+
+            <button id="eventBtn">Test Click Event</button>
+
+            <input type="text" id="searchDemo" placeholder="Enter something">
+
+            <p id="eventOutput">Event result appears here.</p>
+        </section>
+
+        <!-- Event Triggers Section -->
+        <section id="triggers">
+            <h2>JavaScript Event Triggers</h2>
+
+            <button id="triggerBtn">Trigger Event</button>
+
+            <button id="removeBtn">Remove Event Listener</button>
+
+            <p id="triggerOutput">Trigger result appears here.</p>
+        </section>
+
+        <!-- Popup Boxes Section -->
+        <section id="popups">
+            <h2>JavaScript Popup Boxes</h2>
+
+            <button id="alertBtn">Alert Box</button>
+            <button id="confirmBtn">Confirm Order</button>
+            <button id="promptBtn">Enter Customer Name</button>
+
+            <p id="popupOutput">Popup result appears here.</p>
+        </section>
+
+        <!-- Food Menu Section -->
+        <section id="menu">
+            <h2>Food Menu and Shopping Cart</h2>
+
+            <div id="foodList"></div>
+
+            <h3>Shopping Cart</h3>
+
+            <div id="cartItems">
+                Your cart is empty.
+            </div>
+
+            <p>Subtotal: &#8377<span id="subtotal">0</span></p>
+            <p>Discount: &#8377<span id="discount">0</span></p>
+            <p>GST: &#8377<span id="gst">0</span></p>
+
+            <h3>Final Total: &#8377<span id="finalTotal">0</span></h3>
+
+            <button id="placeOrderBtn">Place Order</button>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>@ 2026 copyright all issues are reserved</p>
+            <p>Interactive JavaScript Web Page</p>
+        </footer>
+        <script src="script.js" defer></script>
     </body>
 </html>
