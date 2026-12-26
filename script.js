@@ -616,7 +616,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 6. FOOD MENU AND SHOPPING CART
 
-    let foods = [
+    /*let foods = [
         { name: "Burger", price: 60 },
         { name: "Veg Fried Rice", price: 80 },
         { name: "Chicken Biryani", price: 150 },
@@ -654,6 +654,7 @@ document.addEventListener("DOMContentLoaded", function () {
     foodList.appendChild(item);
 
 });
+
 
 
     // Update Shopping Cart
@@ -788,6 +789,287 @@ document.getElementById("placeOrderBtn").addEventListener("click", function() {
         }
 
     }
+    else {
+
+        alert("You cancelled your order.");
+
+        document.getElementById("orderOutput").innerHTML =
+            "Order confirmation cancelled.";
+
+    }
+
+});*/
+// Food Items
+let foods = [
+    { name: "Burger", price: 60 },
+    { name: "Veg Fried Rice", price: 80 },
+    { name: "Chicken Biryani", price: 150 },
+    { name: "Sandwich", price: 50 },
+    { name: "Juice", price: 40 }
+];
+
+let cart = [];
+
+let foodList = document.getElementById("foodList");
+
+
+// Display Food Items
+foods.forEach(function(food, index) {
+
+    let item = document.createElement("div");
+
+    item.className = "food-card";
+
+    item.innerHTML = `
+        <h3>${food.name}</h3>
+
+        <p>Price: ₹${food.price}</p>
+
+        <button type="button">Add to Cart</button>
+    `;
+
+    item.querySelector("button").addEventListener("click", function() {
+
+        // Check whether item already exists in cart
+        let existingItem = cart.find(function(cartItem) {
+            return cartItem.name === food.name;
+        });
+
+        if (existingItem) {
+
+            existingItem.quantity++;
+
+        }
+        else {
+
+            cart.push({
+                name: food.name,
+                price: food.price,
+                quantity: 1
+            });
+
+        }
+
+        updateCart();
+
+    });
+
+    foodList.appendChild(item);
+
+});
+
+
+// Update Shopping Cart
+function updateCart() {
+
+    let subtotal = 0;
+
+    let cartItems = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = "Your cart is empty.";
+
+    }
+    else {
+
+        let output = "";
+
+        cart.forEach(function(item, index) {
+
+            let itemTotal = item.price * item.quantity;
+
+            subtotal += itemTotal;
+
+            output += `
+                <div class="cart-card">
+                    <div class=cart-details>
+                    <h3>${item.name}</h3>
+                    <div>
+                    <p>Price: ₹${item.price}</p>
+
+                    <p>Quantity: ${item.quantity}</p>
+
+                    <p>Item Total: ₹${itemTotal.toFixed(2)}</p>
+                    </div>
+                    <div class="cart-button">
+                    <button type="button"
+                    onclick="changeQuantity(${index}, -1)">-</button>
+
+                    <button type="button"
+                    onclick="changeQuantity(${index}, 1)">+</button>
+
+                    <button type="button"
+                    onclick="removeItem(${index})">Remove</button>
+                    </div>
+                  </div>
+                </div>    
+            `;
+
+        });
+
+        cartItems.innerHTML = output;
+
+    }
+
+
+    // Calculate Discount, GST and Final Total
+    let discount = subtotal * 0.10;
+
+    let gst = (subtotal - discount) * 0.05;
+
+    let finalTotal = subtotal - discount + gst;
+
+
+    document.getElementById("subtotal").innerHTML =
+        subtotal.toFixed(2);
+
+    document.getElementById("discount").innerHTML =
+        discount.toFixed(2);
+
+    document.getElementById("gst").innerHTML =
+        gst.toFixed(2);
+
+    document.getElementById("finalTotal").innerHTML =
+        finalTotal.toFixed(2);
+
+}
+
+
+// Change Quantity
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+
+    }
+
+    updateCart();
+
+}
+
+
+// Remove Item from Cart
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+
+// PLACE ORDER WITH POPUP BOXES
+document.getElementById("placeOrderBtn").addEventListener("click", function() {
+
+
+    // Check whether cart is empty
+    if (cart.length === 0) {
+
+        alert("Your shopping cart is empty! Please add food items.");
+
+        document.getElementById("orderOutput").innerHTML =
+            "Please add food items before placing your order.";
+
+        return;
+
+    }
+
+
+    // Calculate Total
+    let subtotal = 0;
+
+    let totalItems = 0;
+
+    cart.forEach(function(item) {
+
+        subtotal += item.price * item.quantity;
+
+        totalItems += item.quantity;
+
+    });
+
+
+    let discount = subtotal * 0.10;
+
+    let gst = (subtotal - discount) * 0.05;
+
+    let finalTotal = subtotal - discount + gst;
+
+
+    // First Popup: Order Summary
+    alert(
+        "YOUR ORDER SUMMARY\n\n" +
+        "Total Items: " + totalItems +
+        "\nSubtotal: ₹" + subtotal.toFixed(2) +
+        "\nDiscount: ₹" + discount.toFixed(2) +
+        "\nGST: ₹" + gst.toFixed(2) +
+        "\nFinal Total: ₹" + finalTotal.toFixed(2)
+    );
+
+
+    // Second Popup: Confirmation
+    let confirmation = confirm(
+        "Do you want to confirm your order?"
+    );
+
+
+    if (confirmation) {
+
+
+        // Third Popup: Customer Name
+        let customerName = prompt(
+            "Please enter your name:"
+        );
+
+
+        if (customerName === null) {
+
+            alert("Order cancelled. You can try again.");
+
+            document.getElementById("orderOutput").innerHTML =
+                "Order was not placed.";
+
+        }
+
+        else if (customerName.trim() === "") {
+
+            alert("Please enter a valid customer name.");
+
+            document.getElementById("orderOutput").innerHTML =
+                "Customer name is required.";
+
+        }
+
+        else {
+
+
+            // Final Success Popup
+            alert(
+                "ORDER PLACED SUCCESSFULLY!\n\n" +
+                "Thank you, " + customerName + "!\n" +
+                "Your food will be prepared soon."
+            );
+
+
+            document.getElementById("orderOutput").innerHTML =
+                "<strong>Order placed successfully!</strong><br>" +
+                "Customer: " + customerName +
+                "<br>Final Amount: ₹" + finalTotal.toFixed(2);
+
+
+            // Clear Cart After Successful Order
+            cart = [];
+
+            updateCart();
+
+        }
+
+    }
+
     else {
 
         alert("You cancelled your order.");

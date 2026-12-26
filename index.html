@@ -304,25 +304,35 @@
 
         <!-- Food Menu Section -->
         <section id="menu">
-            <h2>Food Menu and Shopping Cart</h2>
 
-            <div id="foodList"></div>
+        <h2>Food Menu and Shopping Cart</h2>
 
-            <h3>Shopping Cart</h3>
+        <h3>Available Food Items</h3>
 
-            <div id="cartItems">
-                Your cart is empty.
-            </div>
+        <div id="foodList"></div>
 
-            <p>Subtotal: &#8377<span id="subtotal">0</span></p>
-            <p>Discount: &#8377<span id="discount">0</span></p>
-            <p>GST: &#8377<span id="gst">0</span></p>
+        <h3>Shopping Cart</h3>
 
-            <h3>Final Total: &#8377<span id="finalTotal">0</span></h3>
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
 
-            <button id="placeOrderBtn">Place Order</button>
-            <p id="orderOutput">
-            Order result appears here.</p>
+        <div class="bill-details">
+
+            <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+
+            <p>Discount: ₹<span id="discount">0.00</span></p>
+
+            <p>GST: ₹<span id="gst">0.00</span></p>
+
+            <h3>Final Total: ₹<span id="finalTotal">0.00</span></h3>
+
+        </div>
+
+        <button id="placeOrderBtn">Place Order</button>
+
+        <p id="orderOutput">Order result appears here.</p>
+
         </section>
 
         <!-- Footer -->
