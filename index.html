@@ -9,7 +9,7 @@
     </head>
     <body>
         <header>
-            <h2>Food Court</h2>
+            <h2>Campus Canteen</h2>
             <p>Hello,Foodies !!..</p>
             <nav>
                 <a href="#home">Home</a>
@@ -27,53 +27,279 @@
         </section>
         <section id="variables">
             <h2>Javascript variables and scopes</h2>
-            <button id="scopeBtn">Explore variable scope.</button>
+            <h3>Definition</h3>
+            <p>
+                Variables are containers used to store data in JavaScript.
+                JavaScript provides three keywords to declare variables:
+                var, let and const.
+            </p>
+
+            <h3>Syntax</h3>
+            <pre>
+            var name = value;
+            let name = value;
+            const name = value;
+            </pre>
+
+            <h3>Example Code</h3>
+            <pre>
+            let food = "Burger";
+            const price = 80;
+
+            if (true) {
+                let message = "Welcome to Campus Canteen";
+                console.log(message);
+            }
+
+            console.log(food);
+            console.log(price);
+            </pre>
+           <h3>Live Demonstration</h3>
+           <button id="scopeBtn">Explore Variable Scope</button>
+           <p id="scopeOutput">Result appears here.</p>
         </section>
         <section id="functions">
-            <h2>Javascript Function</h2>
-            <button id="declarationBtn">Function Declaration</button>
-            <button id="expressionBtn">Function Expression</button>
-            <button id="arrowBtn">Arrow Function</button>
-            <button id="anonymousBtn">Anonymous Function</button>
-            <button id="iifeBtn">IIFE</button>
+            
+        <h2>JavaScript Functions</h2>
 
-            <p id="functionOutput">Result appears here.</p>
+        <h3>Definition</h3>
+        <p>
+            A function is a reusable block of code designed to
+            perform a particular task. Functions help reduce
+            repetition and make programs easier to understand.
+        </p>
+
+        <h3>1. Function Declaration</h3>
+        <p>A function declared using the function keyword and a name.</p>
+
+        <h4>Syntax</h4>
+        <pre>
+        function functionName(parameters) {
+        statements;
+        }
+        </pre>
+
+        <h4>Example Code</h4>
+        <pre>
+        function add(a, b) {
+        return a + b;
+        }
+        console.log(add(5, 3));
+        </pre>
+        <button id="declarationBtn">Function Declaration</button>
+
+        <hr>
+
+        <h3>2. Function Expression</h3>
+        <p>A function stored inside a variable is called a function expression.</p>
+
+        <h4>Syntax</h4>
+        <pre>
+        const functionName = function(parameters) {
+        statements;
+        };
+        </pre>
+
+        <h4>Example Code</h4>
+        <pre>
+        const multiply = function(a, b) {
+        return a * b;
+        };
+        console.log(multiply(4, 3));
+        </pre>
+
+        
+        <button id="expressionBtn">Function Expression</button>
+
+        <hr>
+
+        <h3>3. Arrow Function</h3>
+        <p>An arrow function is a shorter way of writing a function using the => symbol.</p>
+
+        <h4>Syntax</h4>
+        <pre>
+        const functionName = (parameters) => {
+        statements;
+        };
+        </pre>
+
+        <h4>Example Code</h4>
+        <pre>
+        const greet = (name) => {
+        return "Hello " + name;
+        };
+        console.log(greet("Foodies"));
+        </pre>
+        <button id="arrowBtn">Arrow Function</button>
+
+        <hr>
+
+        <h3>4. Anonymous Function</h3>
+        <p>An anonymous function is a function without a name.</p>
+
+        <h4>Syntax</h4>
+        <pre>
+        function() {
+        statements;
+        }
+        </pre>
+
+        <h4>Example Code</h4>
+        <pre>
+        setTimeout(function() {
+        console.log("Order is ready");}, 1000);
+        </pre>
+        <button id="anonymousBtn">Anonymous Function</button>
+
+        <hr>
+
+        <h3>5. IIFE (Immediately Invoked Function Expression)</h3>
+        <p>An IIFE is a function that executes immediately after it is created.</p>
+
+        <h4>Syntax</h4>
+        <pre>
+       (function() {
+        statements;
+        })();
+        </pre>
+
+        <h4>Example Code</h4>
+        <pre>
+        (function() {
+        console.log("Welcome to Campus Canteen"); })();
+        </pre>
+
+        
+        <button id="iifeBtn">IIFE</button>
+
+        <hr>
+
+        <h3>Live Result</h3>
+        <p id="functionOutput">Result appears here.</p>
         </section>
 
         <!-- Events Section -->
         <section id="events">
-            <h2>JavaScript Events</h2>
+        <h2>JavaScript Events</h2>
 
-            <button id="eventBtn">Test Click Event</button>
+        <h3>Definition</h3>
+        <p>
+            Events are actions performed by users or browsers.
+            Examples include mouse clicks, keyboard inputs,
+            and page loading.
+        </p>
 
-            <input type="text" id="searchDemo" placeholder="Enter something">
+        <h3>Syntax</h3>
+        <pre>
+        element.addEventListener("click", function() {
+            // Statements
+        });
+        </pre>
 
-            <p id="eventOutput">Event result appears here.</p>
-        </section>
+        <h3>Example Code</h3>
+        <pre>
+        document.getElementById("eventBtn")
+        .addEventListener("click", function() {
+            console.log("Button clicked!");
+        });
+        </pre>
+
+
+        <h3>Live Demonstration</h3>
+        <button id="eventBtn">Test Click Event</button>
+
+        <input type="text" id="searchDemo"
+            placeholder="Enter something">
+
+        <p id="eventOutput">Event result appears here.</p>
+        </section> 
 
         <!-- Event Triggers Section -->
         <section id="triggers">
             <h2>JavaScript Event Triggers</h2>
 
-            <button id="triggerBtn">Trigger Event</button>
+            <h3>Definition</h3>
+            <p>
+                Event triggering means causing an event to occur.
+                Events can be triggered by user actions or
+                programmatically using JavaScript.
+            </p>
 
-            <button id="removeBtn">Remove Event Listener</button>
-            <button id="programmaticBtn">Programmatic Click</button>
+            <h3>Syntax</h3>
+            <pre>
+            // Add event listener
+            element.addEventListener("click", handler);
 
-            <button id="customBtn">Custom Event</button>
+            // Remove event listener
+            element.removeEventListener("click", handler);
 
-            <p id="triggerOutput">Trigger result appears here.</p>
+            // Trigger click programmatically
+            element.click();
+
+            // Trigger custom event
+            element.dispatchEvent(new Event("myEvent"));
+            </pre>
+
+            <h3>Example Code</h3>
+            <pre>
+            button.addEventListener("click", function() {
+                console.log("Event Triggered");
+            });
+
+            button.click();
+            </pre>
+
+                <h3>Live Demonstration</h3>
+
+                <button id="triggerBtn">Trigger Event</button>
+                <button id="removeBtn">Remove Event Listener</button>
+                <button id="programmaticBtn">Programmatic Click</button>
+                <button id="customBtn">Custom Event</button>
+
+                <p id="triggerOutput">Trigger result appears here.</p>
         </section>
 
         <!-- Popup Boxes Section -->
         <section id="popups">
             <h2>JavaScript Popup Boxes</h2>
 
-            <button id="alertBtn">Alert Box</button>
-            <button id="confirmBtn">Confirm Order</button>
-            <button id="promptBtn">Enter Customer Name</button>
+            <h3>Definition</h3>
+            <p>
+                JavaScript popup boxes are used to display messages,
+                ask for confirmation, and collect information
+                from users.
+            </p>
 
-            <p id="popupOutput">Popup result appears here.</p>
+            <h3>Types of Popup Boxes</h3>
+
+            <h4>1. Alert Box</h4>
+            <p>Displays an important message to the user.</p>
+
+           <pre>
+           alert("Welcome to Campus Canteen!");
+           </pre>
+
+           <h4>2. Confirm Box</h4>
+           <p>Asks the user to confirm or cancel an action.</p>
+
+           <pre>
+           confirm("Do you want to place the order?");
+           </pre>
+
+           <h4>3. Prompt Box</h4>
+           <p>Asks the user to enter some information.</p>
+
+            <pre>
+            prompt("Enter your name:");
+            </pre>
+
+          <h3>Live Demonstration</h3>
+
+          <button id="alertBtn">Alert Box</button>
+          <button id="confirmBtn">Confirm Order</button>
+          <button id="promptBtn">Enter Customer Name</button>
+
+          <p id="popupOutput">Popup result appears here.</p>
         </section>
 
         <!-- Food Menu Section -->
@@ -95,6 +321,8 @@
             <h3>Final Total: &#8377<span id="finalTotal">0</span></h3>
 
             <button id="placeOrderBtn">Place Order</button>
+            <p id="orderOutput">
+            Order result appears here.</p>
         </section>
 
         <!-- Footer -->
