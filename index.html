@@ -4,23 +4,53 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0"> 
         <title>Campus Canteen</title>
+        
+        <!-- Existing CSS -->
         <link href="style.css" rel="stylesheet">
+
+        <!-- New CSS for library effects -->
+        <link href="library-effects.css" rel="stylesheet">
+
+        <!-- Library 1: Typewriter.js -->
+        <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js" defer></script>
+
+        <!-- Library 2: Particles.js -->
+        <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+
+        <!-- Library 3: Vanilla Tilt.js -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
+
+        <!-- Your existing JavaScript -->
         <script src="script.js" defer></script>
+
+        <!-- New JavaScript for three libraries -->
+        <script src="library-effects.js" defer></script>
+
     </head>
     <body>
-        <header>
-            <h2>Campus Canteen</h2>
-            <p>Hello,Foodies !!..</p>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#variables">Variables & Scope</a>
-                <a href="#functions">Functions</a>
-                <a href="#events">Events</a>
-                <a href="#triggers">Event Triggers</a>
-                <a href="#popups">Popup Boxes</a>
-                <a href="#menu">Food Menu</a>
-            </nav>
+        <header class="main-header">
+            <div id="header-particles"></div>
+            <div class="header-content">
+                <div class="logo">
+                    <h1 class="header-logo">Campus Canteen</h1>
+                    <p>Hello,Foodies !!..</p>
+                </div>  
+                <div class="header-animation">
+                    <span id="header-typewriter"></span>
+                </div>
+  
+                <nav>
+                    <a href="#home">Home</a>
+                    <a href="#variables">Variables & Scope</a>
+                    <a href="#functions">Functions</a>
+                    <a href="#events">Events</a>
+                    <a href="#triggers">Event Triggers</a>
+                    <a href="#popups">Popup Boxes</a>
+                    <a href="#menu">Food Menu</a>
+                </nav>
+            </div>    
         </header>
+
         <section id="home">
             <h2>Home</h2>
             <p>Order your favorite food from our campus canteen</p>
