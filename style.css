@@ -3,9 +3,9 @@
 }
 body{
     margin:0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
-    color:#263238;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: #efddfd;
+    color:#7698a8;
 }
 header{
     text-align: center;
@@ -19,7 +19,7 @@ header{
     width:100%;
     height:auto;
     padding:18px 12px;
-
+    border-radius:2%;
 }
 header h1 {
     font-size: 32px;
@@ -47,7 +47,8 @@ nav a:hover {
 
 /* Individual sections */
 section {
-    background-color: white;
+    background-color:#c196e4 ;
+    color:black;
     margin: 25px auto;
     padding: 25px;
     width: 90%;
@@ -55,17 +56,20 @@ section {
     border-radius: 10px;
     box-shadow: 0 3px 10px rgba(153, 24, 104, 0.1);
 }
-/*section:hover{
-    box-shadow: #691ea7;
-}*/
-
+section:hover{
+    box-shadow:5px 5px 10px ;
+    transition:box-shadow 0.15s;
+}
+section pre{
+    background-color:#0a050e;
+}
 section h2 {
     color: black;
 }
 
 /* Buttons */
 button {
-    background-color: #3e2552;
+    background-color: #0a050e;
     color: white;
     border: none;
     padding: 12px 18px;
@@ -76,7 +80,7 @@ button {
 }
 
 button:hover {
-    background-color:#8c59b6;
+    background-color:#28113f;
 }
 
 /* Input fields */
@@ -93,7 +97,7 @@ input {
 #eventOutput,
 #triggerOutput,
 #popupOutput {
-    background-color: #8c59b6;
+    background-color: #29123d;
     color:white;
     padding: 12px;
     border-left: 4px solid #3e2552;
@@ -116,7 +120,7 @@ input {
 }
 
 .food-card h3 {
-    color: #691ea7;
+    color: #3f2952;
 }
 
 /* Shopping cart */

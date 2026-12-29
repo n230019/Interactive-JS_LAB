@@ -32,7 +32,7 @@ if (headerParticles && typeof particlesJS !== "undefined") {
                 value: 60,
                 density: {
                     enable: true,
-                    value_area: 600
+                    value_area: 400
                 }
             },
 
