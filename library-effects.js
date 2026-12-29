@@ -49,3 +49,78 @@ if (document.getElementById("header-particles")) {
         retina_detect: true
     });
 }
+
+// Vanilla Tilt Animation for Food Cards
+
+function applyFoodCardTilt() {
+
+    const foodCards = document.querySelectorAll("#foodList > *");
+
+    foodCards.forEach(card => {
+
+        if (!card.vanillaTilt) {
+
+            VanillaTilt.init(card, {
+                max: 12,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.3,
+                scale: 1.03
+            });
+
+        }
+
+    });
+
+}
+
+// Vanilla Tilt Animation for Food Cards
+
+function applyFoodCardTilt() {
+
+    // Check whether Vanilla Tilt library is loaded
+    if (typeof VanillaTilt === "undefined") {
+        console.log("Vanilla Tilt library is not loaded.");
+        return;
+    }
+
+    const foodCards = document.querySelectorAll("#foodList > *");
+
+    foodCards.forEach(card => {
+
+        if (!card.vanillaTilt) {
+
+            VanillaTilt.init(card, {
+                max: 12,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.3,
+                scale: 1.03
+            });
+
+        }
+
+    });
+
+}
+
+// Apply animation after page loads
+window.addEventListener("load", function () {
+
+    applyFoodCardTilt();
+
+    const foodList = document.getElementById("foodList");
+
+    if (foodList) {
+
+        const foodObserver = new MutationObserver(function () {
+            applyFoodCardTilt();
+        });
+
+        foodObserver.observe(foodList, {
+            childList: true
+        });
+
+    }
+
+});
