@@ -20,34 +20,79 @@ if (document.querySelector("#header-typewriter")) {
 }
 
 // Header Particles Animation
-if (document.getElementById("header-particles")) {
+
+const headerParticles = document.getElementById("header-particles");
+
+if (headerParticles && typeof particlesJS !== "undefined") {
+
     particlesJS("header-particles", {
+
         particles: {
-            number: { value: 35 },
-            color: { value:   "#00FFFF" },
-            shape: { type: "circle" },
-            opacity: { value: 0.5 },
-            size: { value: 3, random: true },
+            number: {
+                value: 60,
+                density: {
+                    enable: true,
+                    value_area: 600
+                }
+            },
+
+            color: {
+                value: "#20f5f5"
+            },
+
+            shape: {
+                type: "circle"
+            },
+
+            opacity: {
+                value: 0.7
+            },
+
+            size: {
+                value: 3,
+                random: true
+            },
+
             line_linked: {
                 enable: true,
                 distance: 120,
-                color: "#44f7f1",
-                opacity: 0.3,
+                color: "#4ff5ef",
+                opacity: 0.6,
                 width: 1
             },
+
             move: {
                 enable: true,
-                speed: 1.5
+                speed: 1.5,
+                direction: "none",
+                random: false,
+                straight: false,
+                out_mode: "out"
             }
         },
+
         interactivity: {
+            detect_on: "canvas",
+
             events: {
-                onhover: { enable: true, mode: "grab" },
-                onclick: { enable: true, mode: "push" }
+                onhover: {
+                    enable: true,
+                    mode: "grab"
+                },
+
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                },
+
+                resize: true
             }
         },
+
         retina_detect: true
+
     });
+
 }
 
 // Vanilla Tilt Animation for Food Cards
